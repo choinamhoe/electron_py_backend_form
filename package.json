@@ -1,0 +1,79 @@
+{
+  "name": "electron-py-app",
+  "version": "0.0.1",
+  "description": "![Badge](https://img.shields.io/badge/Licence-GPL-1177AA.svg?style=flat-round)\r ![Badge](https://img.shields.io/badge/Python-3-1177AA.svg?style=flat-round)\r ![Badge](https://img.shields.io/badge/Version-0.0.1-1177AA.svg?style=flat-round)",
+  "author": "changje,cho",
+  "main": "main.js",
+  "homepage": "http://./",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "electron:start": "concurrently \"cross-env NODE_ENV=development BROWSER=none npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron:build": "npm build && electron-builder -c.extraMetadata.main=main.js",
+    "release": "npm react-build && electron-builder --publish=always"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^5.3.0",
+    "cross-env": "^7.0.3",
+    "electron": "^34.0.2",
+    "electron-builder": "^25.1.8",
+    "prettier": "^2.2.1",
+    "wait-on": "^5.2.1",
+    "webpack-dev-server": "^5.2.1"
+  },
+  "build": {
+    "appId": "com.example.myapp",
+    "npmRebuild": false,
+    "asar": true,
+    "win": {
+      "sign": false
+    },
+    "files": [
+      "build/**/*",
+      "main.js",
+      "preload.js",
+      "source/**/*"
+    ],
+    "extraMetadata": {
+      "main": "main.js"
+    },
+    "extraResources": [],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MyApp"
+    }
+  },
+  "dependencies": {
+    "@electron/remote": "^2.1.2",
+    "@testing-library/jest-dom": "^5.16.1",
+    "@testing-library/react": "^12.1.2",
+    "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.9.0",
+    "bootstrap": "^5.0.0-beta1",
+    "cross-env": "^7.0.3",
+    "electron-is-dev": "^2.0.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-scripts": "5.0.0",
+    "web-vitals": "^2.1.4"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
